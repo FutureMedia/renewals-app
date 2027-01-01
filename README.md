@@ -5,6 +5,17 @@ SwiftUI, no third-party dependencies, macOS 14 or later.
 
 ![The calendar window: January 2027 with its total, each renewal on its day and the upcoming payments](docs/screenshots/calendar.webp)
 
+## Download
+
+**[Download Renewals](https://github.com/FutureMedia/renewals-app/releases/latest/download/Renewals.zip)** for Apple
+Silicon and Intel Macs, or see [all releases](https://github.com/FutureMedia/renewals-app/releases).
+
+1. Unzip it and drag **Renewals** to your Applications folder.
+2. Open it. The app is not notarized by Apple, so macOS blocks it the first time. Close that message.
+3. Go to **System Settings › Privacy & Security**, scroll down and click **Open Anyway** next to Renewals.
+
+macOS may ask again after you install an update.
+
 ## What it does
 
 - Shows every renewal on a month calendar, with the month's total above it.
@@ -117,6 +128,14 @@ the billing cycle wherever the source does not give one.
 
 The ICS file is a snapshot, so export it again after changes. The JSON backup does not include custom icon images.
 
+## Updates
+
+Once a day the app checks GitHub for a newer release. It notifies you once per version and shows a download link in the
+menu bar panel and in Settings › General. To update, download the new version and replace the app in Applications. Your
+subscriptions and settings stay.
+
+Use **Renewals › Check for Updates…** to check at any time. You can turn the daily check off in Settings.
+
 ## How it works
 
 **Charges are calculated, not stored.** A subscription records its start date, cycle, trial, end date and price
@@ -131,12 +150,13 @@ rates, so they may differ slightly from what your bank charged.
 can move it to iCloud Drive or Dropbox and pick the same folder on another Mac. If two Macs change it at once, or the
 file cannot be read, the other copy is renamed and kept in that folder.
 
-**Privacy.** The app goes online for two things:
+**Privacy.** The app goes online for three things:
 
 - Daily exchange rates from open.er-api.com.
 - Service icons, from each service's own website or Google's favicon service. You can turn this off in Settings.
+- The latest version number, from GitHub. You can turn this off in Settings.
 
-Your prices and dates are never sent to either. If you keep the library in a synced folder, that service syncs it.
+Your prices and dates are never sent to any of them. If you keep the library in a synced folder, that service syncs it.
 
 ## Keyboard shortcuts
 
@@ -151,12 +171,21 @@ Your prices and dates are never sent to either. If you keep the library in a syn
 
 ## Build and run
 
-    ./scripts/build.sh          # builds dist/Renewals.app (add "debug" for a faster build)
+    ./scripts/build.sh          # builds dist/Renewals.app for Apple Silicon and Intel (add "debug" for a faster build)
     open dist/Renewals.app
     ./scripts/test.sh           # core tests
 
 The Command Line Tools are enough; Xcode is not required. `scripts/env.sh` explains the SDK choice.
 `swift scripts/icon.swift out.iconset` redraws the app icon.
+
+## Release
+
+1. Raise `CFBundleShortVersionString` in `Resources/Info.plist`, for example to `1.1.0`. Always use three numbers.
+2. Commit and push to `main`.
+3. Run `./scripts/release.sh --notes "What changed"`. It runs the tests, builds the app and publishes it as `v1.1.0`.
+
+The script needs the [GitHub CLI](https://cli.github.com), signed in. Installed copies see the release at their next
+daily check.
 
 ## Development
 

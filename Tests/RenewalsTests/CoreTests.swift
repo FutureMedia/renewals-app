@@ -240,3 +240,17 @@ private func sub(_ start: Day, trial: Int = 0, end: Day? = nil) -> Subscription 
         #expect(Catalog.match("Bearings Weekly") == nil)
     }
 }
+
+@Suite struct UpdateTests {
+    @Test func comparesVersionsNumerically() {
+        #expect(Updates.isNewer("1.0.1", than: "1.0.0"))
+        #expect(Updates.isNewer("1.10.0", than: "1.9.0"))
+        #expect(!Updates.isNewer("1.0.0", than: "1.0.0"))
+        #expect(!Updates.isNewer("1.9.0", than: "2.0.0"))
+    }
+
+    @Test func readsTheReleaseTag() throws {
+        #expect(try Updates.version(from: Data(#"{"tag_name": "v1.2.0", "draft": false}"#.utf8)) == "1.2.0")
+        #expect(throws: (any Error).self) { try Updates.version(from: Data(#"{"message": "Not Found"}"#.utf8)) }
+    }
+}

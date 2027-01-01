@@ -38,6 +38,9 @@ struct MenuBarView: View {
                 .buttonStyle(.plain)
             }
             Divider()
+            if let version = store.updates.available {
+                Link("Download Renewals \(version)", destination: Updates.page)
+            }
             HStack {
                 Button("Open Renewals") { show() }
                 Button("Add…") {

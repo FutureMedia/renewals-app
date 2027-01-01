@@ -1,5 +1,6 @@
 import ServiceManagement
 import SwiftUI
+import UserNotifications
 
 @main
 struct RenewalsApp: App {
@@ -35,8 +36,21 @@ struct RenewalsApp: App {
     }
 }
 
-final class AppDelegate: NSObject, NSApplicationDelegate {
-    func applicationDidFinishLaunching(_ notification: Notification) { Self.applyDockIcon() }
+final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        Self.applyDockIcon()
+        UNUserNotificationCenter.current().delegate = self
+    }
+
+    /// The update check often runs as the app comes to the front, where macOS would otherwise hide its notification.
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
+        notification.request.identifier == Updates.notificationID ? [.banner, .list] : []
+    }
+
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+        guard response.notification.request.identifier == Updates.notificationID else { return }
+        await MainActor.run { _ = NSWorkspace.shared.open(Updates.page) }
+    }
 
     /// Stay alive in the menu bar; quit with the window when there is no menu bar icon to return to.
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
@@ -67,6 +81,9 @@ struct AppCommands: Commands {
     @AppStorage("section") private var section = Screen.calendar
 
     var body: some Commands {
+        CommandGroup(after: .appInfo) {
+            Button("Check for Updates…") { Task { await store.updates.checkNow() } }.disabled(store.updates.checking)
+        }
         CommandGroup(replacing: .newItem) {
             Button("New Subscription…") { store.adding = .init(day: store.today) }.keyboardShortcut("n")
             Button("Import…") { store.importing = true }.keyboardShortcut("i")

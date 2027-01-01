@@ -20,6 +20,7 @@ private struct GeneralSettings: View {
     @AppStorage("hideDockIcon") private var hideDockIcon = false
     @AppStorage("switcherIcons") private var switcherIcons = false
     @AppStorage("fetchLogos") private var fetchLogos = true
+    @AppStorage("checkUpdates") private var checkUpdates = true
     @State private var login = SMAppService.mainApp.status == .enabled
     @State private var loginError: String?
 
@@ -66,6 +67,16 @@ private struct GeneralSettings: View {
                 Toggle(isOn: $fetchLogos) {
                     Text("Download logos")
                     Text("Asks each service’s website, then Google’s icon service, for its icon.").font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            SwiftUI.Section("Updates") {
+                LabeledContent("Version \(Updates.current)") {
+                    if let version = store.updates.available { Link("Download \(version)", destination: Updates.page) }
+                    Button("Check Now") { Task { await store.updates.checkNow() } }.disabled(store.updates.checking)
+                }
+                Toggle(isOn: $checkUpdates) {
+                    Text("Check for updates daily")
+                    Text("Asks GitHub for the latest version number.").font(.caption).foregroundStyle(.secondary)
                 }
             }
         }

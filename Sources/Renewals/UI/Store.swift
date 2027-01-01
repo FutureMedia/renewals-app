@@ -24,6 +24,7 @@ final class Store {
     @ObservationIgnored private var loading = false
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private let reminders = Reminders()
+    let updates = Updates()
 
     static let isolated = ProcessInfo.processInfo.environment["RENEWALS_DATA_DIR"].map { URL(fileURLWithPath: $0) }
     static let defaultFolder = isolated ?? URL.applicationSupportDirectory.appending(path: "Renewals")
@@ -55,6 +56,7 @@ final class Store {
         reloadIfChanged()
         reminders.schedule(library, today: today)
         Task { await updateRates() }
+        Task { await updates.checkDaily() }
     }
 
     // MARK: Derived
