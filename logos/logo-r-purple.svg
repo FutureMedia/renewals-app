@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-label="R logo">
+  <defs>
+    <linearGradient id="logo-r-purple-swirl" x1="250" y1="3.5" x2="250" y2="496.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FAD961"/>
+      <stop offset="1" stop-color="#F76B1C"/>
+    </linearGradient>
+    <linearGradient id="logo-r-purple-letter" x1="253.04" y1="168.73" x2="253.04" y2="315.68" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D4500A"/>
+      <stop offset="1" stop-color="#A63603"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#logo-r-purple-swirl)">
+    <path d="M249.984 3.48A246.513 246.513 0 1 1 250.204 496.507A221.8 221.8 0 1 0 226.062 54.216Z"/>
+    <path d="M220.797 65.382A192.146 192.146 0 0 1 349.056 421.916A168.461 168.461 0 0 0 372.578 169.364A141.086 141.086 0 0 1 350.476 339.991A123.105 123.105 0 0 0 169.843 173.449Z"/>
+    <path d="M250.016 496.52A246.513 246.513 0 1 1 249.796 3.493A221.8 221.8 0 1 0 273.938 445.784Z"/>
+    <path d="M279.203 434.618A192.146 192.146 0 0 1 150.944 78.084A168.461 168.461 0 0 0 127.422 330.636A141.086 141.086 0 0 1 149.524 160.009A123.105 123.105 0 0 0 330.157 326.551Z"/>
+  </g>
+  <path fill="url(#logo-r-purple-letter)" d="M194.57 168.858H253.95A57.793 57.793 0 0 1 285.569 275.028L308.421 315.672L276.133 315.672L258.259 284.192L224.485 284.192L224.485 315.672L194.57 315.672ZM224.485 198.694V254.5H253.9A27.9 27.9 0 0 0 253.9 198.69Z"/>
+</svg>
